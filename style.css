@@ -1,0 +1,175 @@
+/* --font: 글자 크기 비율. 휴대폰 값은 아래 @media 에 있다 */
+:root { --font: 1; --row: 28px; --line: #bdb8b4; --accent: #e0562b; --bar: #e7e1de; }
+* { box-sizing: border-box; }
+body { margin: 0; font-size: calc(16px * var(--font)); -webkit-text-size-adjust: 100%; background: #7083a6; color: #333; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+input, textarea, button { font: inherit; font-size: calc(16px * var(--font)); color: inherit; border: 0; background: none; padding: 0; border-radius: 0; }
+button { cursor: pointer; }
+nav { display: flex; justify-content: center; gap: 8px; padding: 10px; }
+nav button, nav input { height: 36px; min-width: 36px; padding: 0 10px; border-radius: 6px; background: #fff; }
+#book { display: flex; align-items: flex-start; max-width: 1400px; margin: auto; padding: 0 8px; }
+.tabs { position: sticky; top: 8px; flex: none; display: flex; flex-direction: column; gap: 4px; padding-top: 16px; }
+.tabs button { background: #d5dbe6; }
+.tabs .selected { background: #fff; color: var(--accent); }
+#views button { width: 32px; padding: 14px 0; border-radius: 10px 0 0 10px; writing-mode: vertical-rl; line-height: 32px; }
+#months button { width: 44px; height: 44px; border-radius: 0 10px 10px 0; }
+main[hidden], #values article[hidden] { display: none; }
+main { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 16px; }
+/* 모든 페이지는 일간 높이에 맞춘다 */
+article { height: 1032px; padding: 24px; background: #fff; border-radius: 16px; }
+header { display: flex; gap: 12px; height: 140px; }
+h2 { margin: 0; height: var(--row); line-height: var(--row); background: var(--bar); font-size: calc(14px * var(--font)); font-weight: normal; text-align: center; }
+.day { font-size: calc(56px * var(--font)); line-height: 1; color: var(--accent); }
+.weekday { font-size: calc(18px * var(--font)); color: var(--accent); }
+.lunar, .count { font-size: calc(12px * var(--font)); margin-top: 4px; }
+.right { margin-left: auto; text-align: right; }
+.quote { flex: 1; font-size: calc(13px * var(--font)); line-height: 1.6; text-align: center; white-space: pre-line; word-break: keep-all; }
+header ul { margin: 0; padding-left: 16px; font-size: calc(13px * var(--font)); line-height: 1.6; }
+.calendar { display: grid; grid-template-columns: repeat(7, 24px); grid-auto-rows: 18px; margin-left: auto; text-align: center; }
+.calendar * { font-size: calc(12px * var(--font)); line-height: 18px; }
+.calendar :nth-child(7n) { color: #999; }
+.calendar :nth-child(7n+1) { color: var(--accent); }
+.calendar .holiday { color: var(--accent); }
+.calendar .selected { background: var(--accent); color: #fff; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.task { display: grid; grid-template-columns: 30px 36px minmax(0, 1fr); height: var(--row); }
+div.task { border-bottom: 1px solid var(--line); }
+div.task > :nth-child(-n+2) { border-right: 1px solid var(--line); }
+div.task input { min-width: 0; text-align: center; }
+div.task input:last-child { padding-left: 6px; text-align: left; }
+/* 칸에는 표시만 보이고, 투명한 select 가 목록을 연다 */
+.status { position: relative; line-height: var(--row); text-align: center; }
+.status select { position: absolute; inset: 0; width: 100%; font-size: calc(16px * var(--font)); opacity: 0; cursor: pointer; }
+.status:focus-within { outline: 2px solid var(--accent); }
+.closed input:last-child { color: #888; text-decoration: line-through; }
+.ring { display: inline-block; width: 20px; line-height: 18px; text-align: center; border: 1px solid; border-radius: 50%; }
+.slot { display: flex; align-items: center; height: var(--row); border-bottom: 1px solid var(--line); }
+.slot.hour { border-bottom-color: #e2deda; }
+.slot span { width: 32px; font-size: calc(13px * var(--font)); color: #777; }
+.slot input { flex: 1; min-width: 0; height: 100%; }
+textarea { display: block; width: 100%; line-height: var(--row); resize: none; }
+#memo { height: calc(var(--row) * 5); border-bottom: 1px solid var(--line); }
+/* 줄은 글과 함께 스크롤된다 */
+#note { height: calc(var(--row) * 28); padding-left: 52px; background: linear-gradient(var(--line), var(--line)) 44px 0 / 1px 100% no-repeat, linear-gradient(transparent calc(100% - 1px), var(--line) 0) 0 0 / 100% var(--row) local; }
+.undated #date, .undated #today { display: none; }
+.undated #months { visibility: hidden; }
+nav button:disabled { opacity: 0.4; cursor: default; }
+#values article { display: flex; flex-direction: column; }
+h1 { margin: 0; padding: 8px 0; border-bottom: 2px solid #8a817a; font-size: calc(18px * var(--font)); text-align: center; color: var(--accent); }
+#values textarea { flex: 1; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.yearBlock { height: 492px; }
+.yearBlock h1 { padding: 4px 0; border: 0; font-weight: normal; font-size: calc(22px * var(--font)); color: inherit; }
+.current h1 { color: var(--accent); }
+.current .miniMonth { background: #fdf5ee; }
+.yearGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #888; }
+.week, .miniMonth { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 0 3px; font-size: calc(12px * var(--font)); text-align: center; }
+.week { line-height: 24px; background: var(--bar); }
+.miniMonth { grid-template-rows: 26px repeat(5, 22px); padding-bottom: 4px; border-top: 1px solid var(--line); }
+.miniMonth:not(:nth-child(4n)) { border-right: 1px solid var(--line); }
+.miniMonth button { font-size: calc(12px * var(--font)); }
+.miniMonth .name { grid-column: span 7; padding-left: 4px; font-size: calc(14px * var(--font)); text-align: left; }
+#month { --row: 29px; }
+#month header { height: 85px; }
+.monthNo { font-size: calc(56px * var(--font)); line-height: 1; color: #6f6862; }
+.monthName { font-size: calc(20px * var(--font)); color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.head { height: var(--row); line-height: var(--row); background: var(--bar); font-size: calc(13px * var(--font)); text-align: center; overflow: hidden; }
+.cell { height: calc(var(--row) * 6); border-right: 1px solid var(--line); border-bottom: 1px solid #888; }
+#monthLeft .cell:nth-child(4n) { border-right: 0; }
+.date { height: var(--row); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; font-size: calc(11px * var(--font)); color: #777; }
+.date button { min-width: 24px; height: 100%; padding: 0 4px; font-size: calc(13px * var(--font)); text-align: left; color: #333; }
+.sun, .sun button { color: var(--accent); }
+.sat, .sat button { color: #999; }
+.grid textarea { height: calc(var(--row) * 5); padding: 0 4px; font-size: calc(13px * var(--font)); }
+.cell, #monthNote { background: linear-gradient(transparent calc(100% - 1px), var(--line) 0) 0 0 / 100% var(--row) local; }
+#month #monthNote { grid-area: 2 / 4 / span 5; height: 100%; }
+.chapter { display: flex; align-items: center; height: var(--row); border-bottom: 1px solid var(--line); }
+.chapter input { flex: none; width: 18px; height: 18px; margin: 0 12px 0 6px; accent-color: var(--accent); cursor: pointer; }
+.chapter button { flex: 1; height: 100%; text-align: left; }
+.chapter small { margin-left: 12px; font-size: calc(13px * var(--font)); color: #777; }
+.chapter.selected button { color: var(--accent); }
+#chapters p { margin: 0; line-height: var(--row); }
+/* 본문을 한 쪽 너비의 단으로 나누고, 단 단위로 옆으로 넘긴다 */
+#text { height: calc(var(--row) * 28); line-height: var(--row); columns: 1; column-gap: 24px; column-fill: auto; overflow: hidden; }
+#text p { margin: 0; padding-left: 32px; text-indent: -32px; orphans: 1; widows: 1; }
+#text h3 { margin: 0; font-size: calc(15px * var(--font)); color: var(--accent); break-after: avoid; }
+#text b { display: inline-block; width: 32px; text-indent: 0; font-size: calc(12px * var(--font)); font-weight: normal; line-height: 1; color: var(--accent); }
+#text a { color: var(--accent); }
+#text input { display: block; }
+#pager { display: flex; justify-content: center; align-items: center; gap: 16px; height: 32px; font-size: calc(14px * var(--font)); }
+#pager button { height: 28px; padding: 0 14px; border-radius: 6px; background: var(--bar); font-size: calc(14px * var(--font)); }
+#pager button:disabled { opacity: 0.4; cursor: default; }
+footer { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: calc(12px * var(--font)); }
+#dots { display: none; }
+@media (max-width: 1000px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .grid textarea { font-size: calc(16px * var(--font)); }
+}
+/* 휴대폰(기준: 아이폰 16 Pro Max, 가로 440px): 한 화면에 한 쪽씩, 옆으로 밀어 넘긴다 */
+@media (max-width: 600px) {
+  :root { --font: 0.7; --row: 40px; }
+  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  nav { padding: calc(6px + env(safe-area-inset-top)) 8px 6px; }
+  nav button, nav input { height: 40px; min-width: 44px; }
+  .undated nav { display: none; }
+  #book { flex: 1; flex-direction: column; align-items: stretch; width: 100%; min-height: 0; padding: 0; }
+
+  main { display: flex; gap: 0; min-height: 0; padding: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  main::-webkit-scrollbar { display: none; }
+  article { flex: 0 0 100%; height: 100%; padding: 12px; border-radius: 0; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; }
+  #values article[hidden] { display: flex; }
+
+  .tabs { position: static; flex-direction: row; gap: 0; padding: 0; }
+  #views { order: 3; padding-bottom: env(safe-area-inset-bottom); background: #d5dbe6; }
+  #views button { flex: 1; width: auto; height: 52px; padding: 0; border-radius: 0; writing-mode: horizontal-tb; line-height: normal; font-size: calc(15px * var(--font)); }
+  #months { display: none; order: -1; }
+  [data-view=month] #months, [data-view=years] #months { display: flex; }
+  #months button { flex: 1; width: auto; height: 38px; border-radius: 0; font-size: calc(14px * var(--font)); }
+  #dots { display: flex; justify-content: center; gap: 8px; order: 2; padding: 6px; background: #fff; }
+  #dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  #dots .selected { background: var(--accent); }
+
+  header, #month header { align-items: center; gap: 12px; height: auto; padding-bottom: 8px; }
+  header > div:not([class]), #month header .right { display: flex; align-items: baseline; gap: 8px; }
+  /* 캘린더의 한 해, 월간, 일간은 스크롤 없이 보이도록 줄 높이를 화면 높이에서 나눠 정한다 (머리 36px, 범례 28px) */
+  #years article, #month article, #day article { container-type: size; }
+  #month header, #day header { height: 36px; padding: 0; }
+  #month .grid { --row: round(down, calc((100cqh - 36px) / 31), 1px); }
+  #day article > * { --row: round(down, calc((100cqh - 64px) / 29), 1px); }
+  h2 { font-size: calc(16px * var(--font)); }
+  .day, .monthNo { font-size: calc(40px * var(--font)); }
+  .lunar { font-size: calc(14px * var(--font)); }
+  .calendar, header ul, #day header .right, #bible header .right { display: none; }
+  .quote { font-size: calc(15px * var(--font)); white-space: normal; }
+
+  .columns { gap: 8px; }
+  .task { grid-template-columns: 24px 30px minmax(0, 1fr); }
+  div.task input:last-child { padding-left: 4px; }
+  .ring { width: 16px; line-height: 14px; }
+  .slot span { width: 26px; font-size: calc(15px * var(--font)); }
+  footer { flex-wrap: nowrap; height: 20px; font-size: calc(14px * var(--font)); }
+
+  .date { font-size: calc(12px * var(--font)); }
+  .date button { font-size: calc(15px * var(--font)); }
+
+  #years article { display: flex; flex-direction: column; }
+  .yearBlock { --row: round(down, calc((100cqh - 55px) / 24), 1px); flex: none; height: 100cqh; margin-bottom: 12px; }
+  .yearBlock h1 { height: 30px; }
+  .week { line-height: 20px; }
+  .current { order: -1; }
+  .yearGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .week:nth-child(4) { display: none; }
+  .yearGrid .miniMonth:nth-child(n) { border-right: 1px solid var(--line); }
+  .yearGrid .miniMonth:nth-child(3n+1) { border-right: 0; }
+  .miniMonth { grid-template-rows: repeat(6, var(--row)); padding-bottom: 0; }
+  .miniMonth button { font-size: calc(13px * var(--font)); }
+
+  .chapter { height: 48px; }
+  .chapter input { width: 24px; height: 24px; }
+  .chapter button { font-size: calc(18px * var(--font)); }
+  .chapter small { font-size: calc(15px * var(--font)); }
+  #bible article:last-child { padding-top: 0; }
+  #bible article:last-child header, #pager { display: none; }
+  #textTitle { position: sticky; top: 0; }
+  /* 본문은 쪽을 나누지 않고 위아래로 이어 읽는다 */
+  #text { --row: calc(32px * var(--font)); height: auto; padding-top: 8px; columns: auto; overflow: visible; font-size: calc(18px * var(--font)); }
+}

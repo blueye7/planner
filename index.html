@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- maximum-scale: 16px 보다 작은 입력 칸을 누를 때 아이폰이 화면을 확대하지 않게 한다 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>플래너</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <button id="prev" aria-label="이전">&lt;</button>
+  <input id="date" type="date" aria-label="날짜">
+  <button id="next" aria-label="다음">&gt;</button>
+  <button id="today">오늘</button>
+  <button id="sync">동기화</button>
+</nav>
+<div id="book">
+<div id="views" class="tabs">
+  <button data-view="values">지배가치</button>
+  <button data-view="years">캘린더</button>
+  <button data-view="month">월간계획</button>
+  <button data-view="day">일간계획</button>
+  <button data-view="bible">바이블</button>
+</div>
+<main id="values">
+  <article><h1>지배가치</h1><textarea name="values" aria-label="지배가치"></textarea></article>
+  <article><h1>비 전</h1><textarea name="vision" aria-label="비전"></textarea></article>
+  <article><h1>사명서</h1><textarea name="mission" aria-label="사명서"></textarea></article>
+  <article><h1>꿈의 목록</h1><textarea name="dreams" aria-label="꿈의 목록"></textarea></article>
+</main>
+<main id="years">
+  <article></article>
+  <article></article>
+</main>
+<main id="month">
+  <article>
+    <header><div class="monthNo"></div><div><div class="monthName"></div><div class="year"></div></div></header>
+    <div id="monthLeft" class="grid"></div>
+  </article>
+  <article>
+    <header><div class="right"><div class="monthName"></div><div class="year"></div></div><div class="monthNo"></div></header>
+    <div id="monthRight" class="grid"></div>
+  </article>
+</main>
+<main id="day">
+  <article>
+    <header>
+      <div class="day"></div>
+      <div><div class="weekday"></div><div class="month"></div><div class="lunar"></div></div>
+      <div class="calendar"></div>
+    </header>
+    <div class="columns">
+      <section>
+        <h2 class="task"><span>&darr;</span><span>ABC</span><span>오늘의 우선업무</span></h2>
+        <div id="tasks"></div>
+        <h2>기억해 두기</h2>
+        <textarea id="memo" aria-label="기억해 두기"></textarea>
+      </section>
+      <section>
+        <h2>예정 일정</h2>
+        <div id="schedule"></div>
+      </section>
+    </div>
+    <footer id="legend"></footer>
+  </article>
+  <article>
+    <header>
+      <ul><li>정보<li>아이디어<li>회의<li>일기<li>대화</ul>
+      <div class="quote"></div>
+      <div class="right"><div class="day"></div><div class="weekday"></div><div class="month"></div><div class="count"></div></div>
+    </header>
+    <h2>오늘의 기록사항</h2>
+    <textarea id="note" aria-label="오늘의 기록사항"></textarea>
+  </article>
+</main>
+<main id="bible">
+  <article>
+    <header>
+      <div class="day"></div>
+      <div><div class="weekday"></div><div class="month"></div><div class="lunar"></div></div>
+      <div class="calendar"></div>
+    </header>
+    <h2>오늘 읽을 말씀</h2>
+    <div id="chapters"></div>
+  </article>
+  <article>
+    <header>
+      <ul><li>정보<li>아이디어<li>회의<li>일기<li>대화</ul>
+      <div class="quote"></div>
+      <div class="right"><div class="day"></div><div class="weekday"></div><div class="month"></div><div class="count"></div></div>
+    </header>
+    <h2 id="textTitle"></h2>
+    <div id="text"></div>
+    <div id="pager">
+      <button id="textPrev">이전</button>
+      <span id="textPage"></span>
+      <button id="textNext">다음</button>
+    </div>
+  </article>
+</main>
+<div id="months" class="tabs"></div>
+<div id="dots"></div>
+</div>
+<script src="bible.js"></script>
+<script src="quotes.js"></script>
+<script src="app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="sync.js"></script>
+</body>
+</html>
